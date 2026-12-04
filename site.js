@@ -20,6 +20,42 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Beta form: reCAPTCHA v3 token + AJAX submit (required by Formspree when Custom reCAPTCHA V3 is enabled)
     var RECAPTCHA_SITE_KEY = '6Lejg5YsAAAAAC5ywD_F8WlpFle7x_2yL-iI_bJv';
+    var recaptchaPromise;
+
+    function loadRecaptcha() {
+        var hostname = window.location.hostname;
+        var isLocalPreview = window.location.protocol === 'file:' ||
+            hostname === 'localhost' ||
+            hostname === '0.0.0.0' ||
+            hostname === '::1' ||
+            hostname.indexOf('127.') === 0;
+        if (isLocalPreview) {
+            return Promise.reject(new Error('local-preview'));
+        }
+        if (window.grecaptcha) {
+            return Promise.resolve(window.grecaptcha);
+        }
+        if (!recaptchaPromise) {
+            recaptchaPromise = new Promise(function(resolve, reject) {
+                var script = document.createElement('script');
+                script.src = 'https://www.google.com/recaptcha/api.js?render=' + RECAPTCHA_SITE_KEY;
+                script.async = true;
+                script.defer = true;
+                script.onload = function() {
+                    if (window.grecaptcha) {
+                        resolve(window.grecaptcha);
+                    } else {
+                        reject(new Error('recaptcha-unavailable'));
+                    }
+                };
+                script.onerror = function() {
+                    reject(new Error('recaptcha-load-failed'));
+                };
+                document.head.appendChild(script);
+            });
+        }
+        return recaptchaPromise;
+    }
 
     function showBetaSuccess(form) {
         form.classList.add('submitted');
@@ -35,12 +71,21 @@ document.addEventListener('DOMContentLoaded', function() {
                 e.preventDefault();
                 var form = e.target;
                 var btn = form.querySelector('button[type="submit"]');
+                var status = form.querySelector('.beta-form-status');
                 var fd = new FormData(form);
                 btn.disabled = true;
                 btn.textContent = '...';
+                if (status) status.setAttribute('hidden', '');
                 function resetBtn() {
                     btn.disabled = false;
                     btn.textContent = 'JOIN THE BETA';
+                }
+                function showFormStatus(message) {
+                    resetBtn();
+                    if (status) {
+                        status.textContent = message;
+                        status.removeAttribute('hidden');
+                    }
                 }
                 function postToFormspree() {
                     fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
@@ -58,19 +103,21 @@ document.addEventListener('DOMContentLoaded', function() {
                             alert('Something went wrong. Please try again or email info@4rce.com');
                         });
                 }
-                if (typeof grecaptcha === 'undefined') {
-                    resetBtn();
-                    alert('Could not load verification. Please refresh the page or email info@4rce.com');
-                    return;
-                }
-                grecaptcha.ready(function() {
-                    grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'beta_signup' }).then(function(token) {
-                        fd.append('g-recaptcha-response', token);
-                        postToFormspree();
-                    }).catch(function() {
-                        resetBtn();
-                        alert('Verification failed. Please try again or email info@4rce.com');
+                loadRecaptcha().then(function(recaptcha) {
+                    recaptcha.ready(function() {
+                        recaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'beta_signup' }).then(function(token) {
+                            fd.append('g-recaptcha-response', token);
+                            postToFormspree();
+                        }).catch(function() {
+                            showFormStatus('Verification failed. Please try again or email info@4rce.com');
+                        });
                     });
+                }).catch(function(error) {
+                    if (error && error.message === 'local-preview') {
+                        showFormStatus('Beta signup verification is available on flaiwheel.app; email info@4rce.com');
+                        return;
+                    }
+                    showFormStatus('Could not load verification. Please refresh the page or email info@4rce.com');
                 });
             });
         }
