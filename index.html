@@ -14,7 +14,6 @@
 
     <!-- Preload critical external resource -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <script src="https://www.google.com/recaptcha/api.js?render=6Lejg5YsAAAAAC5ywD_F8WlpFle7x_2yL-iI_bJv" async defer></script>
 
     <!-- Google Analytics (loaded only after consent) -->
     <script>
@@ -60,16 +59,16 @@
     <meta name="twitter:image" content="https://flaiwheel.app/og-image.png">
     <meta name="twitter:image:alt" content="Flaiwheel — Local-first engineering memory">
 
-    <link rel="stylesheet" href="styles.css?v=3.22.0">
+    <link rel="stylesheet" href="styles.css?v=3.22.1">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flaiwheel","url":"https://flaiwheel.app/","description":"Local-first engineering memory for AI coding agents. Structured Markdown and Git records, retrieved through MCP on your own infrastructure.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (Docker / WSL)","license":"https://github.com/dl4rce/flaiwheel/blob/main/LICENSE","downloadUrl":"https://github.com/dl4rce/flaiwheel","softwareVersion":"3.22.0","dateModified":"2026-12-01","author":{"@type":"Organization","name":"4rce.com Digital Technologies GmbH","url":"https://4rce.com"}}
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flaiwheel","url":"https://flaiwheel.app/","description":"Local-first engineering memory for AI coding agents. Structured Markdown and Git records, retrieved through MCP on your own infrastructure.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows (Docker / WSL)","license":"https://github.com/dl4rce/flaiwheel/blob/main/LICENSE","downloadUrl":"https://github.com/dl4rce/flaiwheel","softwareVersion":"3.22.1","dateModified":"2026-12-04","author":{"@type":"Organization","name":"4rce.com Digital Technologies GmbH","url":"https://4rce.com"}}
     </script>
-    <!-- RELEASE_VERSION: 3.22.0. Published 1 December 2026. -->
+    <!-- RELEASE_VERSION: 3.22.1. Updated 4 December 2026. -->
     <!-- WHITEPAPER_VERSION: 1.8. Approved PDF and DOCX are present at the site root; historical assets are retained. -->
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><nav aria-label="Main navigation" class="nav-inner"><a class="logo" href="#" aria-label="Flaiwheel home"><span class="brand-mark" aria-hidden="true">f</span>flaiwheel<span class="brand-dot">.</span></a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-links">Menu <span aria-hidden="true">☰</span></button><div class="links" id="primary-links"><a href="#how">How it works</a><a href="#features">Knowledge</a><a href="#why-different">Ownership</a><a href="#releases">Releases</a><a href="#pricing">Licensing</a><a href="#install">Install</a><a href="https://github.com/dl4rce/flaiwheel" class="nav-source">GitHub ↗</a></div></nav></header>
+<header class="site-header"><nav aria-label="Main navigation" class="nav-inner"><a class="logo" href="#" aria-label="Flaiwheel home"><span class="brand-mark" aria-hidden="true">f</span>flaiwheel<span class="brand-dot">.</span></a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-links">Menu <span aria-hidden="true">☰</span></button><div class="links" id="primary-links"><a href="#how">How it works</a><a href="#workspace">Workspace</a><a href="#why-different">Ownership</a><a href="#install">Install</a><a href="#resources">Docs</a><a href="#pricing">Licensing</a><a href="https://github.com/dl4rce/flaiwheel" class="nav-source">GitHub ↗</a></div></nav></header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy"><p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> LOCAL-FIRST · GIT-NATIVE · MCP</p><h1 id="hero-title">Engineering memory<br>that <span>stays useful.</span></h1><p class="hero-description">Keep bug fixes, architecture decisions and project context in your own knowledge repository. Give your coding agents relevant memory across sessions—with visibility into where that knowledge came from.</p><div class="cta-row"><a href="#install" class="btn">Install locally <span aria-hidden="true">↗</span></a><a href="https://github.com/dl4rce/flaiwheel" class="btn btn-secondary">Explore the source</a></div><a class="text-link" href="flaiwheel_whitepaper_volker_geith_v1.8.pdf">Read the whitepaper <span class="small">v1.8 · PDF ↗</span></a><br><a class="text-link" href="flaiwheel_whitepaper_volker_geith_v1.8.docx">Whitepaper source <span class="small">v1.8 · DOCX ↗</span></a><p class="hero-facts">Self-hosted Docker <span>·</span> Markdown + Git <span>·</span> GitHub + GitLab</p></div>
@@ -78,29 +77,39 @@
 <div class="integration-strip"><div class="wrap"><span>CONTEXT FOR YOUR CODING AGENTS</span><p>Claude Code <i>/</i> Cursor <i>/</i> VS Code Copilot <i>/</i> MCP-compatible clients</p></div></div>
 <div class="wrap">
 <section id="how" class="section"><div class="section-heading"><p class="eyebrow">THE KNOWLEDGE LOOP</p><h2>Fix once. Leave context<br>for what comes next.</h2><p>Not a replacement for your coding agent. A durable record it can use.</p></div><div class="steps-grid"><article><span class="step-number">01 / CAPTURE</span><h3>Save what matters.</h3><p>Capture a fix, architecture decision or test as structured project knowledge through MCP tools. Good memory starts with a deliberate workflow.</p></article><article><span class="step-number">02 / KEEP</span><h3>Keep the record yours.</h3><p>Store readable documents in Git; index them locally for retrieval. Configure synchronization with the repository you choose.</p></article><article><span class="step-number">03 / REUSE</span><h3>Bring context back.</h3><p>Search before the next change. Follow the source, then review and update knowledge as the project evolves.</p></article></div><div class="boundary-diagram" aria-label="Architecture: coding agent connects over MCP to self-hosted Flaiwheel, which uses Markdown and a local index. A separately configured Git remote synchronizes knowledge."><span>Coding agent</span><b>↔ MCP ↔</b><div><strong>Self-hosted Flaiwheel</strong><small>Markdown + local index</small></div><b>↔ Git sync ↔</b><span>Configured remote</span></div><p class="note centered">One self-hosted Docker service. Markdown documents and Git-backed review history are the durable record; project-local retrieval indexes are derived. Your AI client and configured Git remote are separate connections.</p></section>
-<section id="features" class="section knowledge-section"><div><p class="eyebrow">USEFUL IS MORE THAN SEARCHABLE</p><h2>Remembering isn’t the same<br>as knowing what’s current.</h2><p class="lead">Knowledge Health makes the source, revision and review history visible. Review what applies today without losing the record of what came before.</p><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.19.0">Knowledge lifecycle · v3.19.0 ↗</a></div><div class="principles"><article><span>01</span><div><h3>Review a revision, not a vague memory.</h3><p>Inspect literal source content and its revision before confirming current guidance, requesting review or marking it outdated. Admin decisions require separate Basic credentials; agents can propose a review, not approve it.</p></div></article><article><span>02</span><div><h3>Current guidance by default.</h3><p>Ordinary retrieval excludes confirmed-outdated guidance and stale indexed text. Explicit historical search labels older indexed records—it is not a replay of every Git revision.</p></div></article><article><span>03</span><div><h3>Keep evidence, not false certainty.</h3><p>Editing expires verification. An overdue review is not proof of falsehood, and active does not mean verified. Review records live alongside project knowledge in Git; local persistence and remote synchronization are separate outcomes.</p></div></article></div></section>
 <section id="workspace" class="section" aria-labelledby="workspace-title">
-    <div class="section-heading"><p class="eyebrow">TASK-FOCUSED WORKSPACE · v3.22.0</p><h2 id="workspace-title">Project knowledge.<br>Organized by task.</h2><p>Review guidance, choose where your project learns, and keep system information together. The Web UI brings each task into focus, with source evidence and details available when needed.</p></div>
+    <div class="section-heading"><p class="eyebrow">TASK-FOCUSED WORKSPACE · v3.22.1</p><h2 id="workspace-title">Project knowledge.<br>Organized by task.</h2><p>Review guidance, choose where your project learns, and keep system information together. The Web UI brings each task into focus, with source evidence and details available when needed.</p></div>
     <div class="ownership-grid">
-        <article class="card"><span class="step-number">01 / NEEDS ATTENTION</span><h3>Start with what needs review.</h3><p>Browse pending reviews, changed guidance and review warnings in compact pages. Search all records; open evidence and history as needed. Unverified alone does not mean urgent.</p></article>
-        <article class="card"><span class="step-number">02 / PROJECT LEARNING</span><h3>Choose where lessons come from.</h3><p>Select available, opted-in sources in a per-project checklist. Save the selection to learn from those projects’ bugfixes, or leave it empty to search local bugfixes only. Writes remain in your active project.</p></article>
-        <article class="card"><span class="step-number">03 / SYSTEM INFORMATION</span><h3>Keep a service’s context together.</h3><p>Record endpoints, hosts, deployment locations and dependencies by subject and environment. Cards show evidence and review state. “Last confirmed” refers to an administrator review of the current revision.</p></article>
-        <article class="card"><span class="step-number">04 / CONNECTION</span><h3>See how your client connects.</h3><p>A compact summary shows transport, authentication and the MCP address. Setup and trust guidance open on demand. Client trust and connection checks remain separate steps.</p></article>
+        <article class="card"><span class="step-number">01 / REVIEW</span><h3>See what needs attention.</h3><p>Open the source, revision and history behind review warnings. Administrators confirm guidance separately from agent proposals.</p></article>
+        <article class="card"><span class="step-number">02 / LEARN</span><h3>Choose the sources for a project.</h3><p>Select opted-in project bugfixes in a checklist. Results keep attribution; writes stay in the active project.</p></article>
+        <article class="card"><span class="step-number">03 / CONTEXT</span><h3>Keep system information visible.</h3><p>Group endpoints, environments, evidence and declared dependencies into reviewable cards.</p></article>
+        <article class="card"><span class="step-number">04 / CONNECT</span><h3>Find the connection details.</h3><p>See transport, authentication and MCP address together, then expand the client and trust guidance you need.</p></article>
     </div>
-    <div class="impact-heading"><p class="eyebrow">IMPACT · THREE MEASURES</p><h3>Inspect the evidence behind the numbers.</h3><p>Agent-reported task assessments sit alongside observed search activity. Administrator confirmation is recorded separately.</p></div>
-    <div class="steps-grid impact-grid">
-        <article><h3>Useful knowledge reused</h3><p>Tasks explicitly assessed as benefiting from retrieved knowledge. Search hits are counted separately.</p></article>
-        <article><h3>Findings fixed before merge (reported)</h3><p>Task-linked reports of findings addressed before merge, with corrections applied to the same task.</p></article>
-        <article><h3>Estimated effort avoided</h3><p>Low–high ranges from assessed tasks. Missing estimates remain unassessed.</p></article>
-    </div>
-    <p class="note release-footnote">Useful and not-useful assessments show coverage of recorded tasks; effort-range coverage is separate. Unassessed tasks are not extrapolated. Reports and illustrative ranges are not benchmarks or proof of causal savings.</p>
+    <p class="workspace-summary"><strong>Task impact, with evidence:</strong> record useful reuse, reported pre-merge findings and assessed effort ranges separately. Missing estimates stay unassessed.</p>
 </section>
-<section id="facts" class="section"><div class="section-heading"><p class="eyebrow">LOCAL FACTS · EXPLICIT TIME</p><h2>System facts.<br>Explicit relationships.</h2><p>Keep a stable service identity while its endpoint changes. Store assertions, evidence and declared relationships as ordinary Markdown, with project-local indexes for retrieval.</p></div><div class="steps-grid"><article><span class="step-number">01 / ASSERT</span><h3>Say what you know.</h3><p>Record a subject, predicate and value with environment and evidence references. New assertions start unverified and remain reviewable through Knowledge Health.</p></article><article><span class="step-number">02 / PLACE IN TIME</span><h3>Keep unknowns honest.</h3><p>Observed, recorded and valid time are distinct. Query historical validity with explicit time boundaries; unknown dates stay unknown. A replacement does not silently invalidate an earlier assertion.</p></article><article><span class="step-number">03 / TRACE</span><h3>Follow explicit relationships.</h3><p>Project-local dependency and replacement links help identify potentially affected records. Single-valued predicates can surface overlapping values as conflict candidates—not automatic corrections or discovered causality.</p></article></div><div class="fact-example"><p class="eyebrow">ILLUSTRATIVE EXAMPLE · FICTIONAL DATA</p><div class="fact-example-record"><code>service:checkout</code><span>→ endpoint →</span><code>https://checkout.example</code></div><p>Environment: staging · Evidence: migration note · Valid from: explicitly recorded date · Review: unverified until reviewed</p><p class="note">A stored assertion is not verified truth. The local graph uses declared relationships, not automatic extraction, entity merging or a graph visualization.</p></div><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.21.0">Temporal assertions &amp; local relationships · v3.21.0 ↗</a></section>
-<section id="sharing" class="section knowledge-section"><div><p class="eyebrow">LEARN ACROSS PROJECTS</p><h2>Share a lesson.<br>Keep writes local.</h2><p class="lead">Opt-in bugfix sharing lets one project learn from another without copying source documents or changing the active project.</p><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.20.0">Directional bugfix sharing · v3.20.0 ↗</a></div><div class="principles"><article><span>→</span><div><h3>Deliberate, directional, read-only.</h3><p>Choose available sources in a per-project checklist; advanced settings expose directional sharing grants. Sharing is off by default and non-transitive. Ordinary document searches stay local; shared bugfix results retain source attribution and lifecycle warnings.</p></div></article><article><span>!</span><div><h3>A trusted instance, not tenant isolation.</h3><p>This is not per-project access control. Use separately authorized deployments for independent customers. Receiving agents and clients can see shared text; read-only does not make it confidential or trustworthy.</p></div></article></div></section>
-<section id="search-pipeline" class="section compact-section"><div class="search-detail"><div><p class="eyebrow">RETRIEVAL, WITHOUT THE MYSTERY</p><h2>Find the work behind the answer.</h2></div><details><summary>How does search work?</summary><p>Semantic search and keyword matching find related project documents. Results are combined with rank fusion; optional reranking and relevance filtering refine retrieval. The source remains available for inspection.</p><p>No accuracy or productivity guarantee is implied. Search quality depends on your documents, configuration and query.</p></details><div id="tools"><p>MCP tools connect capture and retrieval to your coding workflow. Consult the maintained documentation for the current tool catalog.</p><a href="https://github.com/dl4rce/flaiwheel#readme">Read the MCP documentation ↗</a></div></div></section>
 <section id="why-different" class="section"><div class="section-heading"><p class="eyebrow">OWNERSHIP &amp; TRUST</p><h2>Your infrastructure.<br>Explicit boundaries.</h2><p>Local-first is an architecture choice—not a blanket privacy promise.</p></div><div class="ownership-grid"><article class="card"><span class="card-icon" aria-hidden="true">↳</span><h3>Readable. Portable. Yours.</h3><p>Markdown and Git are the durable record. Search indexes are derived. Your knowledge stays inspectable without a marketing account.</p></article><article class="card"><span class="card-icon" aria-hidden="true">⌂</span><h3>Self-hosted retrieval.</h3><p>Run Flaiwheel on your infrastructure with local inference. Downloads, configured Git remotes and your AI client may still use the network.</p></article><article class="card"><span class="card-icon" aria-hidden="true">⇄</span><h3>Your choice of Git host.</h3><p>Use GitHub, GitLab.com or explicitly configured self-managed GitLab. Synchronization is periodic—not a webhook or CI integration.</p><p class="note">Changing repository settings is not a migration of an existing checkout.</p></article><article class="card"><span class="card-icon" aria-hidden="true">◇</span><h3>Trust is configured.</h3><p>Credentials, host security, network policy and client model providers determine your boundaries. For private CA deployments, configure trust explicitly—never bypass TLS validation.</p></article></div></section>
-<section id="releases" class="section"><div class="section-heading"><p class="eyebrow">RELEASES</p><h2>Task-focused knowledge in v3.22.0.</h2><p>Local-first memory, from connection setup to reviewable knowledge. Follow each release for its features and upgrade guidance.</p></div><div class="release-grid"><article class="release-card"><span class="release-label">v3.22.0 · 1 DECEMBER 2026 · LATEST</span><h3><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.22.0">Project knowledge, organized by task. ↗</a></h3><p>Attention-first review, a project-learning checklist, guided system-information cards and compact connection setup. Impact separates useful reuse, reported findings and assessed effort ranges.</p></article><article class="release-card"><span class="release-label">v3.21.0 · 1 DECEMBER 2026</span><h3><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.21.0">Local facts. Explicit time. ↗</a></h3><p>Structured assertions, temporal/environment filters, reviewable conflict candidates and bounded project-local relationships.</p></article><article class="release-card"><span class="release-label">v3.20.0 · 1 DECEMBER 2026</span><h3><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.20.0">Learn across projects. Write locally. ↗</a></h3><p>Source-authorized, directional read-only bugfix retrieval with attribution. Off by default; not a new tenant or project ACL.</p></article><article class="release-card"><span class="release-label">v3.19.0 · 1 DECEMBER 2026</span><h3><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.19.0">Knowledge you can review. ↗</a></h3><p>Revision-bound administrator review, agent proposals, Git-backed review history and current-source retrieval. Reviews record decisions, not correctness guarantees.</p></article></div><p class="note release-footnote">Connection profiles with local defaults and authenticated remote HTTPS shipped in <a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.18.0">v3.18.0</a>. GitHub + GitLab support, including explicitly selected self-managed GitLab and nested namespaces, shipped in <a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.17.0">v3.17.0</a>. See the release notes for configuration and upgrade details.</p></section>
-<section id="resources" class="section"><div class="section-heading"><p class="eyebrow">GO DEEPER</p><h2>Inspect the thinking.<br>Then inspect the source.</h2></div><div class="resources-grid"><a href="flaiwheel_whitepaper_volker_geith_v1.8.pdf" class="resource-card"><span>01 / WHITEPAPER</span><h3>The design behind Flaiwheel ↗</h3><p>v1.8 · PDF. Governed, portable engineering memory: simple workflows, precise retrieval and human oversight.</p></a><a href="https://github.com/dl4rce/flaiwheel#readme" class="resource-card"><span>02 / DOCUMENTATION</span><h3>Setup, configuration &amp; use ↗</h3><p>The maintained README and deployment documentation for implementation details.</p></a><a href="https://github.com/dl4rce/flaiwheel" class="resource-card"><span>03 / SOURCE</span><h3>Read it. Question it. Build on it. ↗</h3><p>Source, issues and release notes. Source-available under Business Source License 1.1.</p></a></div><p class="note release-footnote"><a href="flaiwheel_whitepaper_volker_geith_v1.8.docx">Download v1.8 editable source (DOCX)</a> · Historical editions: <a href="flaiwheel_whitepaper_volker_geith_v1.7.pdf">v1.7 (PDF)</a>, <a href="flaiwheel_whitepaper_volker_geith_v1.7.docx">v1.7 (DOCX)</a> · <a href="flaiwheel_whitepaper_volker_geith_v1.6.pdf">v1.6 (PDF)</a></p></section>
+<section id="install" class="section">
+    <div class="section-heading"><p class="eyebrow">START WITH YOUR PROJECT</p><h2>Install locally.<br>Choose remote access separately.</h2><p>Docker, your Git provider CLI and a terminal in the project directory are the starting point.</p></div>
+    <div class="install-grid">
+        <article class="card">
+            <span class="step-number">01 / LOCAL</span><h3>Run it on your machine.</h3>
+            <p>Fresh installs bind both Docker host ports to 127.0.0.1. On macOS and Linux, use a shell; on Windows, use WSL with Docker integration.</p>
+            <a href="https://github.com/dl4rce/flaiwheel/blob/main/scripts/install.sh">Inspect the installer ↗</a>
+            <div class="command"><pre><code id="install-command">bash &lt;(curl -sSL https://raw.githubusercontent.com/dl4rce/flaiwheel/main/scripts/install.sh)</code></pre><button type="button" class="copy-button" aria-label="Copy installation command">Copy</button></div>
+            <p id="copy-status" role="status" class="note">Read the installer, then select the command or copy it.</p>
+            <a href="https://github.com/dl4rce/flaiwheel#readme">Installation documentation ↗</a>
+        </article>
+        <article class="card remote-card">
+            <span class="step-number">02 / REMOTE</span><h3>Set the network boundary.</h3>
+            <p>Remote Web and MCP access requires explicit TLS, authentication and firewall configuration. Keep administrator credentials separate from agents.</p>
+            <p>Use a trusted certificate or configured private CA. Private-CA trust must be installed on every connecting client.</p>
+            <a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.18.0">Connection profiles and upgrade notes ↗</a>
+            <a href="https://github.com/dl4rce/flaiwheel/blob/main/SECURITY.md">Security policy ↗</a>
+        </article>
+    </div>
+</section>
+<section id="releases" class="section"><div class="section-heading"><p class="eyebrow">LATEST RELEASE</p><h2>Task-focused knowledge in v3.22.1.</h2></div><article class="release-card"><span class="release-label">v3.22.1 · 4 DECEMBER 2026 · CURRENT</span><h3><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.22.1">Project knowledge, organized by task. ↗</a></h3><p>Attention-first review, per-project learning, guided system information, compact connection setup and separate evidence-led impact measures.</p><a href="https://github.com/dl4rce/flaiwheel/releases">Browse release history ↗</a></article></section>
+<section id="resources" class="section"><div class="section-heading"><p class="eyebrow">CURRENT DOCUMENTATION</p><h2>Read the design.<br>Check the implementation.</h2></div><div class="resources-grid"><a href="flaiwheel_whitepaper_volker_geith_v1.8.pdf" class="resource-card"><span>01 / WHITEPAPER</span><h3>Current paper · PDF ↗</h3><p>Version 1.8, aligned with Flaiwheel v3.22.</p></a><a href="flaiwheel_whitepaper_volker_geith_v1.8.docx" class="resource-card"><span>02 / EDITABLE SOURCE</span><h3>Whitepaper · DOCX ↗</h3><p>The editable source for version 1.8.</p></a><a href="https://github.com/dl4rce/flaiwheel#readme" class="resource-card"><span>03 / DOCUMENTATION</span><h3>Setup, configuration &amp; use ↗</h3><p>Current implementation and maintenance guidance.</p></a></div></section>
     <section id="pricing">
         <p class="eyebrow">LICENSING</p><h2>Your infrastructure. Clear terms.</h2>
         <div class="pricing-grid">
@@ -134,6 +143,7 @@
                     <input id="beta-email" autocomplete="email" type="email" name="email" placeholder="your@company.com" required>
                     <input type="hidden" name="_subject" value="Flaiwheel Beta sign-up">
                     <input type="hidden" name="_next" value="https://flaiwheel.app/#beta-success">
+                    <p class="beta-form-status" id="beta-form-status" role="status" hidden></p>
                     <div class="submit-row">
                         <button type="submit" class="btn">JOIN THE BETA</button>
                     </div>
@@ -164,82 +174,12 @@
         </p>
     </section>
 
-    <section id="install" class="section">
-        <div class="section-heading"><p class="eyebrow">START WITH YOUR PROJECT</p><h2>Local first.<br>Remote by deliberate choice.</h2><p>Choose your boundaries before connecting your agents.</p></div>
-        <div class="install-grid">
-            <article class="card"><span class="step-number">01 / LOCAL</span><h3>Start on your own machine.</h3><p>Fresh installation defaults to HTTP with both Docker host ports published only on 127.0.0.1. No certificate import, cloud account or tunnel is required. Run Docker, authenticate the appropriate Git provider CLI, and open a terminal in your project directory. macOS and Linux use a shell; Windows uses WSL with Docker integration.</p><p>Read the installer before running it. Follow the README for GitHub, GitLab.com or explicitly selected self-managed GitLab, including nested groups.</p><a href="https://github.com/dl4rce/flaiwheel/blob/main/scripts/install.sh">Inspect the installer ↗</a><div class="command"><pre><code id="install-command">bash &lt;(curl -sSL https://raw.githubusercontent.com/dl4rce/flaiwheel/main/scripts/install.sh)</code></pre><button type="button" class="copy-button" aria-label="Copy installation command">Copy</button></div><p id="copy-status" role="status" class="note">Or select the command and copy it manually.</p><a href="https://github.com/dl4rce/flaiwheel#readme">Installation documentation ↗</a></article>
-            <article class="card remote-card"><span class="step-number">02 / REMOTE</span><h3>A network boundary is a security decision.</h3><p>Do not expose a loopback setup to the public internet. Remote operation needs a deliberate authentication, HTTPS and firewall design for both Web and MCP access.</p><p>Use a trusted certificate or explicitly configured private CA. Never disable certificate validation to make a connection work. Keep secrets out of URLs and shared configuration.</p><div class="notice"><strong>Released in v3.18.0</strong><p>Choose the remote profile for native TLS and bearer authentication on both Web and MCP. Use the persistent private CA or supply a full certificate chain and key. Verify a private CA fingerprint through a trusted channel, install trust and transfer the bearer securely.</p><p>One shared trusted instance—not multi-tenant authorization. Keep administrator Basic credentials separate from agents. Existing deployments retain their prior profile; upgrading does not silently secure a legacy HTTP setup.</p></div><a href="https://github.com/dl4rce/flaiwheel/releases/tag/v3.18.0">Connection profiles &amp; upgrade boundaries ↗</a><a href="https://github.com/dl4rce/flaiwheel#readme">Read the deployment documentation ↗</a><br><a href="https://github.com/dl4rce/flaiwheel/blob/main/SECURITY.md">Security policy ↗</a></article>
-        </div>
-    </section>
     <section id="projects">
-        <p class="eyebrow">FROM THE SAME TEAM</p><h2>More from 4rce.</h2>
-        <div class="project-card">
-            <div class="project-header">
-                <span class="project-name">AI&middot;COLLAB</span>
-                <a href="https://aicollab.app" target="_blank" class="btn">VISIT</a>
-            </div>
-            <p class="project-tagline">Your entire AI stack. One secure workspace.</p>
-            <p>
-                300+ AI models in one interface &mdash; GPT-5, Claude, Gemini, Grok, Llama, and more.
-                Upload 1,000-page scanned PDFs, ask questions, get precise cited answers.
-                Build knowledge bases, collaborate in shared workspaces, run web searches, execute code, generate images.
-            </p>
-            <div class="project-highlights">
-                <span>&#128274; German hosting &middot; GDPR &middot; Zero Data Retention</span>
-                <span>&#128101; Team &amp; Organization plans</span>
-                <span>&#128176; From &euro;24.99/mo or pay-as-you-go</span>
-            </div>
-            <div class="project-links">
-                <a href="https://aicollab.app/features" target="_blank">Features</a>
-                <a href="https://aicollab.app/pricing" target="_blank">Pricing</a>
-                <a href="https://aicollab.app/organization" target="_blank">Organizations</a>
-                <a href="https://youtu.be/YK2rrMp-0yM" target="_blank">Demo Video</a>
-                <a href="https://aicollab.app/book" target="_blank">Book a Call</a>
-            </div>
-        </div>
-        <div class="project-card">
-            <div class="project-header">
-                <span class="project-name">ARCADE ERRORS</span>
-                <a href="https://arcadeerrors.com" target="_blank" rel="noopener" class="btn">VISIT</a>
-            </div>
-            <p class="project-tagline">HTTP error pages that don&rsquo;t suck.</p>
-            <p>
-                35 fully playable arcade games &mdash; one per HTTP error code. 404, 500, 502, 503 and everything in between.
-                Drop-in HTML files. Zero dependencies. No build step, no npm, no framework.
-            </p>
-            <div class="project-highlights">
-                <span>&#127918; Pac-Man, Space Invaders, Asteroids &ndash; classic arcade style</span>
-                <span>&#128176; Free 502 demo &middot; Starter Pack &euro;15 &middot; Full Bundle &euro;59</span>
-                <span>&#128736; nginx, Apache, Caddy &mdash; one line and you&rsquo;re done</span>
-            </div>
-            <div class="project-links">
-                <a href="https://arcadeerrors.com/#games" target="_blank" rel="noopener">Games</a>
-                <a href="https://arcadeerrors.com/#pricing" target="_blank" rel="noopener">Pricing</a>
-                <a href="https://arcadeerrors.com/#how-it-works" target="_blank" rel="noopener">How it works</a>
-                <a href="https://arcadeerrors.com/" target="_blank" rel="noopener">Play Free 502</a>
-            </div>
-        </div>
-        <div class="project-card">
-            <div class="project-header">
-                <span class="project-name">WORLD AT A GLANCE</span>
-                <a href="https://worldataglance.com" target="_blank" rel="noopener" class="btn">VISIT</a>
-            </div>
-            <p class="project-tagline">The mood behind the headlines, in real time.</p>
-            <p>
-                A live news &amp; market-sentiment analytics product &mdash; a global Fear Index and
-                trending-keyword visualisations built on real-time coverage across 100,000+ sources
-                in 31 languages, served from the same sentiment API that powers our quant research.
-            </p>
-            <div class="project-highlights">
-                <span>&#128202; Global Fear Index &middot; daily sentiment snapshots</span>
-                <span>&#127760; 100k+ sources &middot; 31 languages</span>
-                <span>&#128279; Sentiment API for builders &amp; researchers</span>
-            </div>
-            <div class="project-links">
-                <a href="https://worldataglance.com/" target="_blank" rel="noopener">Fear Index</a>
-                <a href="https://worldataglance.com/how-it-works" target="_blank" rel="noopener">How it works</a>
-                <a href="https://4rce.com/research" target="_blank" rel="noopener">Research</a>
-            </div>
+        <div class="compact-heading"><div><p class="eyebrow">FROM THE SAME TEAM</p><h2>More from 4rce.</h2></div><p>Focused software from the team behind Flaiwheel.</p></div>
+        <div class="project-list">
+            <a href="https://aicollab.app" target="_blank" rel="noopener"><strong>AI&middot;COLLAB</strong><span>One workspace for AI models, knowledge and teams.</span><b>Visit ↗</b></a>
+            <a href="https://arcadeerrors.com" target="_blank" rel="noopener"><strong>ARCADE ERRORS</strong><span>Playable HTTP error pages for web teams.</span><b>Visit ↗</b></a>
+            <a href="https://worldataglance.com" target="_blank" rel="noopener"><strong>WORLD AT A GLANCE</strong><span>News and market-sentiment analytics.</span><b>Visit ↗</b></a>
         </div>
     </section>
 
@@ -300,16 +240,11 @@
 <div class="wrap">    <footer>
         <p>
             &copy; 2026 4rce.com Digital Technologies GmbH &middot;
-            <a href="flaiwheel_whitepaper_volker_geith_v1.8.pdf" target="_blank" rel="noopener">Whitepaper v1.8 (PDF)</a> &middot;
-            <a href="flaiwheel_whitepaper_volker_geith_v1.8.docx">v1.8 source (DOCX)</a> &middot;
-            <a href="flaiwheel_whitepaper_volker_geith_v1.7.pdf">Historical v1.7 (PDF)</a> &middot;
-            <a href="flaiwheel_whitepaper_volker_geith_v1.6.pdf">Historical v1.6 (PDF)</a> &middot;
+            <a href="flaiwheel_whitepaper_volker_geith_v1.8.pdf" target="_blank" rel="noopener">Whitepaper v1.8</a> &middot;
             <a href="https://manifesto.4rce.com" target="_blank" rel="noopener noreferrer">Manifesto</a> &middot;
-            <a href="https://4rce.com/research" target="_blank" rel="noopener noreferrer">Research</a> &middot;
             <a href="https://glama.ai/mcp/servers/dl4rce/flaiwheel" target="_blank" rel="noopener noreferrer">Glama</a> &middot;
             <a href="https://github.com/dl4rce/flaiwheel" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
-            <a href="mailto:info@4rce.com">info@4rce.com</a> &middot;
-            <a href="https://4rce.com">4rce.com</a>
+            <a href="mailto:info@4rce.com">info@4rce.com</a>
         </p>
         <p class="glama-badges">
             <a href="https://glama.ai/mcp/servers/dl4rce/flaiwheel" target="_blank" rel="noopener noreferrer" title="Flaiwheel on Glama">
